@@ -3,10 +3,15 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.ServoImpl;
+import com.qualcomm.robotcore.hardware.ServoImplEx;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 @TeleOp
 public class ManualRobotCentric extends OpMode {
 
+    ElapsedTime flowerTimer = new ElapsedTime();
+    boolean waitingForFlower = false;
     private DcMotor leftFront;
     private DcMotor leftBack;
     private DcMotor rightFront;
@@ -16,6 +21,8 @@ public class ManualRobotCentric extends OpMode {
     private Servo adjusterLeft;
     private Servo adjusterRight;
     private Servo aim;
+    private ServoImplEx flowerBarLeft;
+    private ServoImplEx flowerBarRight;
     /**
      * Basic mecanum driving
      */
@@ -46,8 +53,12 @@ public class ManualRobotCentric extends OpMode {
         adjusterLeft = hardwareMap.get(Servo.class, "adjusterLeft");
         adjusterRight = hardwareMap.get(Servo.class, "adjusterRight");
         aim = hardwareMap.get(Servo.class, "aim");
+        flowerBarLeft = hardwareMap.get(Servo.class, "flowerBarLeft"); // BROKEN RIGHT NOW FIX THIS
+        flowerBarRight = hardwareMap.get(Servo.class, "flowerBarRight");
         leftFront.setDirection(DcMotor.Direction.REVERSE);
         leftBack.setDirection(DcMotor.Direction.REVERSE);
+        adjusterLeft.setDirection(Servo.Direction.REVERSE);
+        flowerBarLeft.setDirection(Servo.Direction.REVERSE);
     }
     @Override
     public void loop() {
@@ -78,8 +89,24 @@ public class ManualRobotCentric extends OpMode {
         if (gamepad1.dpad_right) {
             aim.setPosition(0.5);
         }
-        else if (gamepad1.dpad_left){
+        else if (gamepad1.dpad_left) {
             aim.setPosition(0);
+        }
+        if (gamepad1.right_trigger > 0.1) {
+            flowerBarLeft.setPwmEnable();
+            flowerBarRight.setPwmEnable();
+            flowerBarLeft.setPosition(0.5);
+            flowerBarRight.setPosition(0.5);
+        }
+        else if (gamepad1.left_trigger > 0.1 && !waitingForFlower) {
+            flowerBarLeft.setPosition(0);
+            flowerBarRight.setPosition(0);
+            flowerTimer.reset();
+        }
+        if (waitingForFlower && flowerTimer.seconds() >= 0.5) {
+            flowerBarLeft.setPwmDisable();
+            flowerBarRight.setPwmDisable();
+            waitingForFlower = false;
         }
     }
 }
