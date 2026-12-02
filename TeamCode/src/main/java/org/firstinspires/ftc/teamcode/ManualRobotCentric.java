@@ -3,7 +3,6 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.hardware.ServoImpl;
 import com.qualcomm.robotcore.hardware.ServoImplEx;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
@@ -53,8 +52,9 @@ public class ManualRobotCentric extends OpMode {
         adjusterLeft = hardwareMap.get(Servo.class, "adjusterLeft");
         adjusterRight = hardwareMap.get(Servo.class, "adjusterRight");
         aim = hardwareMap.get(Servo.class, "aim");
-        flowerBarLeft = hardwareMap.get(Servo.class, "flowerBarLeft"); // BROKEN RIGHT NOW FIX THIS
-        flowerBarRight = hardwareMap.get(Servo.class, "flowerBarRight");
+        flowerBarLeft = hardwareMap.get(ServoImplEx.class, "flowerBarLeft");
+        flowerBarRight = hardwareMap.get(ServoImplEx.class, "flowerBarRight");
+
         leftFront.setDirection(DcMotor.Direction.REVERSE);
         leftBack.setDirection(DcMotor.Direction.REVERSE);
         adjusterLeft.setDirection(Servo.Direction.REVERSE);
