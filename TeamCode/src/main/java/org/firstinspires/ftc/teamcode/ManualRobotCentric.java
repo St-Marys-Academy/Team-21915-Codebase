@@ -2,26 +2,23 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.ServoImplEx;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 @TeleOp
 public class ManualRobotCentric extends OpMode {
-
-    ElapsedTime flowerTimer = new ElapsedTime();
-    boolean waitingForFlower = false;
+    private final int TARGET_RPM = 2500;
     private DcMotor leftFront;
     private DcMotor leftBack;
     private DcMotor rightFront;
     private DcMotor rightBack;
     private DcMotor intake;
-    private DcMotor shooter;
+    private DcMotorEx shooter;
     private Servo adjusterLeft;
     private Servo adjusterRight;
     private Servo aim;
-    private ServoImplEx flowerBarLeft;
-    private ServoImplEx flowerBarRight;
     /**
      * Basic mecanum driving
      */
@@ -48,7 +45,7 @@ public class ManualRobotCentric extends OpMode {
         rightFront = hardwareMap.get(DcMotor.class, "rightFront");
         rightBack = hardwareMap.get(DcMotor.class, "rightBack");
         intake = hardwareMap.get(DcMotor.class, "intake");
-        shooter = hardwareMap.get(DcMotor.class, "shooter");
+        shooter = hardwareMap.get(DcMotorEx.class, "shooter");
         adjusterLeft = hardwareMap.get(Servo.class, "adjusterLeft");
         adjusterRight = hardwareMap.get(Servo.class, "adjusterRight");
         aim = hardwareMap.get(Servo.class, "aim");
@@ -61,6 +58,9 @@ public class ManualRobotCentric extends OpMode {
     @Override
     public void loop() {
         mecanum_drive();
+        double currentRPM = (shooter.getVelocity() / 28) * 60;
+        telemetry.addData("Current RPM", currentRPM);
+        telemetry.update();
         if (gamepad1.a) {
             intake.setPower(1.0);
         }
@@ -71,7 +71,13 @@ public class ManualRobotCentric extends OpMode {
             intake.setPower(0);
         }
         if (gamepad1.right_bumper) {
-            shooter.setPower(1.0);
+            shooter.setVelocity((TARGET_RPM / 60.0) * 28);
+            if (currentRPM < TARGET_RPM + 100 && currentRPM > TARGET_RPM - 100) {
+                gamepad1.rumble(500);
+            }
+        }
+        else if (gamepad1.left_bumper) {
+            shooter.setPower(-1.0);
         }
         else {
             shooter.setPower(0);

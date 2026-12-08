@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
+import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -9,6 +10,7 @@ import com.pedropathing.paths.Path;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.*;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -23,9 +25,9 @@ public class AutoPath extends LinearOpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(58.2431, 8, 90);
-    private final Pose path1 = poseFactory.of(58.0561, 127.4049, 270);
-    private final Pose path1Control1 = poseFactory.of(0, 71.4391, 0);
+    private final Pose start = poseFactory.of(57.6823, 8, 90);
+    private final Pose path1 = poseFactory.of(57.6823, 124.0403, 270);
+    private final Pose path1Control1 = poseFactory.of(0, 70.7082, 0);
 
     // Autonomous routine
     public Command autoRoutine() {
