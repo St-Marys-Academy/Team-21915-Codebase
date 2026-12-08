@@ -10,15 +10,12 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 @TeleOp
 public class ManualRobotCentric extends OpMode {
     private final int TARGET_RPM = 2500;
-    private DcMotor leftFront;
-    private DcMotor leftBack;
-    private DcMotor rightFront;
-    private DcMotor rightBack;
+    private DcMotor leftFront, leftBack, rightFront, rightBack;
     private DcMotor intake;
     private DcMotorEx shooter;
-    private Servo adjusterLeft;
-    private Servo adjusterRight;
+    private Servo adjusterLeft, adjusterRight;
     private Servo aim;
+    private Servo flap;
     /**
      * Basic mecanum driving
      */
@@ -49,6 +46,7 @@ public class ManualRobotCentric extends OpMode {
         adjusterLeft = hardwareMap.get(Servo.class, "adjusterLeft");
         adjusterRight = hardwareMap.get(Servo.class, "adjusterRight");
         aim = hardwareMap.get(Servo.class, "aim");
+        flap = hardwareMap.get(Servo.class, "flap");
 
         leftFront.setDirection(DcMotor.Direction.REVERSE);
         leftBack.setDirection(DcMotor.Direction.REVERSE);
