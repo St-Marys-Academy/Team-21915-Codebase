@@ -27,7 +27,6 @@ public class AutoPath extends LinearOpMode {
 
     private final Pose start = poseFactory.of(57.6823, 8, 90);
     private final Pose path1 = poseFactory.of(57.6823, 124.0403, 270);
-    private final Pose path1Control1 = poseFactory.of(0, 70.7082, 0);
 
     // Autonomous routine
     public Command autoRoutine() {
@@ -64,6 +63,6 @@ public class AutoPath extends LinearOpMode {
     }
 
     public Path path1() {
-        return Paths.curve(start, path1Control1, path1).linear(start, path1);
+        return Paths.line(start, path1).linear(start, path1);
     }
 }
