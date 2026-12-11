@@ -8,15 +8,17 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.FlywheelAdvanced.Flywheel;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @TeleOp
 public class PedroRobotCentric extends OpMode {
 
-    private final int TARGET_RPM = 2500;
+    private final int TARGET_RPM = 2450;
+    private boolean flapOpen;
     private Follower follower;
     private DcMotor intake;
-    private DcMotorEx shooter;
+    private Flywheel shooter = new Flywheel();
     private Servo adjusterLeft, adjusterRight;
     private Servo aim;
     private Servo flap;
@@ -25,15 +27,20 @@ public class PedroRobotCentric extends OpMode {
     public void init() {
         follower = Constants.create(hardwareMap);
         intake = hardwareMap.get(DcMotor.class, "intake");
-        shooter = hardwareMap.get(DcMotorEx.class, "shooter");
+        shooter.init(hardwareMap);
         adjusterLeft = hardwareMap.get(Servo.class, "adjusterLeft");
         adjusterRight = hardwareMap.get(Servo.class, "adjusterRight");
         aim = hardwareMap.get(Servo.class, "aim");
         flap = hardwareMap.get(Servo.class, "flap");
 
         adjusterLeft.setDirection(Servo.Direction.REVERSE);
-        shooter.setDirection(DcMotorSimple.Direction.REVERSE);
         aim.setDirection(Servo.Direction.REVERSE);
+    }
+
+    @Override
+    public void start() {
+        flapOpen = false;
+        flap.setPosition(0.025);
     }
 
     @Override
@@ -44,8 +51,7 @@ public class PedroRobotCentric extends OpMode {
                 -gamepad2.right_stick_x
         );
         follower.update();
-        double currentRPM = (shooter.getVelocity() / 28) * 60;
-        telemetry.addData("Current RPM", currentRPM);
+        telemetry.addData("RPM", shooter.getRPM());
         if (gamepad2.right_trigger > 0.1) {
             intake.setPower(gamepad2.right_trigger);
         }
@@ -56,17 +62,19 @@ public class PedroRobotCentric extends OpMode {
             intake.setPower(0);
         }
         if (gamepad1.right_bumper) {
-            shooter.setVelocity((TARGET_RPM / 60.0) * 28);
-            if (currentRPM < TARGET_RPM + 50 && currentRPM > TARGET_RPM - 50) {
+            if (shooter.getRPM() < TARGET_RPM + 50 && shooter.getRPM() > TARGET_RPM - 50) {
                 gamepad1.rumble(50);
+            }
+            if (shooter.getRPM() < TARGET_RPM + 50 && shooter.getRPM() > TARGET_RPM - 50 && flapOpen) {
                 gamepad2.rumble(50);
             }
+            shooter.setMotorRPM(TARGET_RPM);
         }
         else if (gamepad1.left_bumper) {
-            shooter.setPower(-1.0);
+            shooter.reverseMotors();
         }
         else {
-            shooter.setPower(0);
+            shooter.stopMotors();
         }
         if (gamepad1.dpad_up) {
             adjusterLeft.setPosition(0.3);
@@ -84,9 +92,11 @@ public class PedroRobotCentric extends OpMode {
         }
         if (gamepad1.y) {
             flap.setPosition(0.18);
+            flapOpen = true;
         }
         else if (gamepad1.x) {
             flap.setPosition(0.025);
+            flapOpen = false;
         }
     }
 }
