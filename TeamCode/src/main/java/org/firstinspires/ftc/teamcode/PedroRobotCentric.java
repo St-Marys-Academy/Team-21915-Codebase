@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 @TeleOp
 public class PedroRobotCentric extends OpMode {
 
-    private final int TARGET_RPM = 2450;
+    private final int TARGET_RPM = 2400;
     private boolean flapOpen;
     private Follower follower;
     private DcMotor intake;
