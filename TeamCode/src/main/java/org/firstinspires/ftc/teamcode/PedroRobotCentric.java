@@ -94,7 +94,7 @@ public class PedroRobotCentric extends OpMode {
             flap.setPosition(0.18);
             flapOpen = true;
         }
-        else if (gamepad1.x) {
+        else {
             flap.setPosition(0.025);
             flapOpen = false;
         }
