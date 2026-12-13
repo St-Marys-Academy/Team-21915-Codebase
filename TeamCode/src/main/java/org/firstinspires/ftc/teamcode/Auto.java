@@ -43,38 +43,16 @@ public class Auto extends LinearOpMode {
         waitForStart();
 
         flap.setPosition(0.025);
+        shooter.setMotorRPM(2400);
         pauseTimer.reset();
         while (opModeIsActive() && pauseTimer.seconds() < 3) {
-            shooter.setMotorRPM(2400);
-            telemetry.addData("RPM", shooter.getRPM());
             telemetry.update();
         }
         flap.setPosition(0.18);
         intake.setPower(1);
         pauseTimer.reset();
-        while (opModeIsActive() && pauseTimer.seconds() < 2) {
-            shooter.setMotorRPM(2400);
-            telemetry.addData("RPM", shooter.getRPM());
+        while (opModeIsActive() && pauseTimer.seconds() < 3) {
             telemetry.update();
         }
-        intake.setPower(0);
-        shooter.stopMotors();
-        backward(500);
-//        left(2500);
-    }
-    public void backward(int time) {
-        leftFront.setPower(-0.5);
-        leftBack.setPower(-0.5);
-        rightFront.setPower(-0.5);
-        rightBack.setPower(-0.5);
-        sleep(time);
-    }
-
-    public void left(int time) {
-        leftFront.setPower(-0.5);
-        leftBack.setPower(0.5);
-        rightFront.setPower(0.5);
-        rightBack.setPower(-0.5);
-        sleep(time);
     }
 }

@@ -6,26 +6,20 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.IMU;
-import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.teamcode.FlywheelAdvanced.Flywheel;
 
 
 @Autonomous
 public class AutoEncoderAndImu extends LinearOpMode {
-    ElapsedTime pauseTimer = new ElapsedTime();
+
+
+
     private DcMotor leftFront;
     private DcMotor leftBack;
     private DcMotor rightFront;
     private DcMotor rightBack;
     private IMU imu;
-    private DcMotor intake;
-    private Flywheel shooter = new Flywheel();
-    private Servo adjusterLeft, adjusterRight;
-    private Servo aim;
-    private Servo flap;
 
     /**
      * This function is executed when this Op Mode is selected from the Driver Station.
@@ -37,12 +31,6 @@ public class AutoEncoderAndImu extends LinearOpMode {
         leftBack = hardwareMap.get(DcMotor.class, "leftBack");
         rightFront = hardwareMap.get(DcMotor.class, "rightFront");
         rightBack = hardwareMap.get(DcMotor.class, "rightBack");
-        intake = hardwareMap.get(DcMotor.class, "intake");
-        shooter.init(hardwareMap);
-        adjusterLeft = hardwareMap.get(Servo.class, "adjusterLeft");
-        adjusterRight = hardwareMap.get(Servo.class, "adjusterRight");
-        aim = hardwareMap.get(Servo.class, "aim");
-        flap = hardwareMap.get(Servo.class, "flap");
         // Create a RevHubOrientationOnRobot object for use with an IMU in a REV Robotics Control
         // Hub or Expansion Hub, specifying the hub's orientation on the robot via the direction
         // that the REV Robotics logo is facing and the direction that the USB ports are facing.
@@ -51,38 +39,17 @@ public class AutoEncoderAndImu extends LinearOpMode {
         imu.resetYaw();
         waitForStart();
         // Reverses motors so they all go in the same direction
-        leftFront.setDirection(DcMotor.Direction.REVERSE);
-        leftBack.setDirection(DcMotor.Direction.REVERSE);
+        rightFront.setDirection(DcMotor.Direction.REVERSE);
+        rightBack.setDirection(DcMotor.Direction.REVERSE);
         leftFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rightFront.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         leftBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         rightBack.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-
-        flap.setPosition(0.025);
-        pauseTimer.reset();
-        while (opModeIsActive() && pauseTimer.seconds() < 3) {
-            shooter.setMotorRPM(2400);
-            telemetry.addData("RPM", shooter.getRPM());
-            telemetry.update();
-        }
-        flap.setPosition(0.18);
-        intake.setPower(1);
-        pauseTimer.reset();
-        while (opModeIsActive() && pauseTimer.seconds() < 2) {
-            shooter.setMotorRPM(2400);
-            telemetry.addData("RPM", shooter.getRPM());
-            telemetry.update();
-        }
-        intake.setPower(0);
-        shooter.stopMotors();
-        backward(500);
         if (opModeIsActive()) {
+            driveFeet(4);
             rotateRight(90);
-            driveFeet(3);
-            rotateRight(90);
-            driveFeet(8);
+            driveFeet(4);
             rotateLeft(90);
-            driveFeet(1);
         }
     }
 
@@ -181,12 +148,5 @@ public class AutoEncoderAndImu extends LinearOpMode {
         rightBack.setPower(0);
         leftFront.setPower(0);
         rightFront.setPower(0);
-    }
-    public void backward(int time) {
-        leftFront.setPower(-0.5);
-        leftBack.setPower(-0.5);
-        rightFront.setPower(-0.5);
-        rightBack.setPower(-0.5);
-        sleep(time);
     }
 }
