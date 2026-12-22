@@ -17,7 +17,7 @@ public class PedroRobotCentric extends OpMode {
     private final int TARGET_RPM = 2400;
     private boolean flapOpen;
     private Follower follower;
-    private DcMotor intake;
+    private DcMotor intake, topIntake;
     private Flywheel shooter = new Flywheel();
     private Servo adjusterLeft, adjusterRight;
     private Servo aim;
@@ -27,12 +27,14 @@ public class PedroRobotCentric extends OpMode {
     public void init() {
         follower = Constants.create(hardwareMap);
         intake = hardwareMap.get(DcMotor.class, "intake");
+        topIntake = hardwareMap.get(DcMotor.class, "topIntake");
         shooter.init(hardwareMap);
         adjusterLeft = hardwareMap.get(Servo.class, "adjusterLeft");
         adjusterRight = hardwareMap.get(Servo.class, "adjusterRight");
         aim = hardwareMap.get(Servo.class, "aim");
         flap = hardwareMap.get(Servo.class, "flap");
 
+        topIntake.setDirection(DcMotorSimple.Direction.REVERSE);
         adjusterLeft.setDirection(Servo.Direction.REVERSE);
         aim.setDirection(Servo.Direction.REVERSE);
     }
@@ -60,6 +62,15 @@ public class PedroRobotCentric extends OpMode {
         }
         else {
             intake.setPower(0);
+        }
+        if (gamepad2.right_bumper) {
+            topIntake.setPower(0.5);
+        }
+        else if (gamepad2.left_bumper) {
+            topIntake.setPower(-0.5);
+        }
+        else {
+            topIntake.setPower(0);
         }
         if (gamepad1.right_bumper) {
             if (shooter.getRPM() < TARGET_RPM + 50 && shooter.getRPM() > TARGET_RPM - 50) {
@@ -94,7 +105,7 @@ public class PedroRobotCentric extends OpMode {
             flap.setPosition(0.18);
             flapOpen = true;
         }
-        else if (gamepad1.x) {
+        else {
             flap.setPosition(0.025);
             flapOpen = false;
         }
